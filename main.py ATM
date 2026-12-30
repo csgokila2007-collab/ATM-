@@ -1,0 +1,46 @@
+balance=20000
+password=input("enter your password: ")
+
+if len(password)>=8:
+    if any(c.isupper() for c in password):
+        if any(c.isdigit() for c in password):
+            if any(not c.isalnum() for c in password):
+                print("strong password")
+            else:
+                print("Password must contain at least special character")
+        else:
+            print("password must contain at least 8 characters")
+    else:
+        print("password must contain at least one uppercase letter")
+else:
+    print("password to short.Minimum 8 characters required")
+
+
+pin='2554'
+pin=input("enter the pin")
+if pin=='2554':
+      print("welcome to atm")
+      print("1.balance")
+      print("2.credit")
+      print("3.deposit")
+      cho=input("enter your choice")
+      if cho=="1":
+          print("your balance is ",balance)
+      elif cho=="2":
+          amt=int(input("enter your amount"))
+          balance+=amt
+          print("your balance is ",balance)
+      elif cho=="3":
+          amt=int(input("enter your amount"))
+          if (balance>500) and (amt<=balance):
+              print("not process")
+          else:
+              balance-=amt
+              print("your balance is ",balance)
+
+
+
+
+
+else:
+      print("please enter a valid pin")
